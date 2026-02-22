@@ -33,7 +33,7 @@ init python:
         "tabitha": "#D4AF37",   # dark yellow
         "sybil": "#D8BFD8",     # slightly purplish white
         "duke": "#ADD8E6",      # light blue
-        "avery": "#FFFF00",      # yellow
+        "avery": "#FFFF00",     # yellow
         "reese": "#2F4F4F",     # dark grey
         "stella": "#FF6961",    # pastel red
         "wayne": "#D3D3D3"      # light grey
@@ -69,20 +69,20 @@ init python:
 
         notifications = []
         for char in sorted(__rel_toast_mod__dicts.keys()):
-            d = __rel_toast_mod__dicts[char]
-            last = __rel_toast_mod__last[char]
-            char_col = __rel_toast_mod__colors.get(char,"#FFFFFF")
+            cur_dict = __rel_toast_mod__dicts[char]
+            last_dict = __rel_toast_mod__last[char]
+            char_col = __rel_toast_mod__colors.get(char, "#FFFFFF")
 
             for axis in __rel_toast_mod__axes:
-                current = d.get(axis,0)
-                prev = last.get(axis,current)
+                current = cur_dict.get(axis,0)
+                prev = last_dict.get(axis,current)
                 
                 if current != prev:
                     delta = current - prev
-                    sign = "+" if delta>0 else "-"
-                    col = __rel_toast_mod__pos_color if delta>0 else __rel_toast_mod__neg_color
+                    sign = "+" if delta > 0 else "-"
+                    col = __rel_toast_mod__pos_color if delta > 0 else __rel_toast_mod__neg_color
                     notifications.append(f"{{color={char_col}}}{char.capitalize()}{{/color}}: {{color={__rel_toast_mod__rel_color}}}{axis}{{/color}}  {{color={col}}}{sign}{abs(delta)}{{/color}}")
-                    last[axis] = current
+                    last_dict[axis] = current
 
 
         if notifications:
