@@ -102,3 +102,27 @@ init python:
 
         renpy_exports.say = __rel_toast_mod__say_wrapper
         __rel_toast_mod__say_hooked = True
+
+
+init python in rel_toast_mod:
+    changelog = """
+v1.0.0
+    - Release."""
+
+    if hasattr(renpy.store, "modmanager"):
+        renpy.store.modmanager.register_mod(
+            name= "Relationship toasts",
+            internal="rel_toast_mod",
+            version= "1.0.0",
+            author= "TheQuietShifting",
+            settings= "rel_toast_mod_settings",
+            changelog=changelog
+        )
+
+screen rel_toast_mod_settings():
+    text "Hello. No settings for you. Take it or leave it."
+    text "On a serious note, I hope you enjoy."
+    text "If you have any suggestions, feel free to post them in the appropriate channel."
+    text "I don't know what it is, but I'll hopefully get a notification somewhere, somehow."
+    text "Lastly, use this at your own risk. Some crashes are possible, though it's been working relatively stable for me."
+    text "Regardless, save corruption should not happen no matter what, as no persistent changes are made by the mod."
